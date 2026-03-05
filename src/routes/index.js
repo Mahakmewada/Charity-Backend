@@ -7,5 +7,8 @@ router.use("/services", require("./service.route"));
 router.use("/appointments", require("./appointment.routes"));
 router.use("/calendar", require("./calender/calendar.routes"));
 router.use("/rooms", require("./calender/room.routes"));
+router.use("/careers", require("./career.routes"));
+router.use("/pages", require("./page.routes"));
+router.use("/announcements", require("./announcement.routes"));
 
 module.exports = router;
