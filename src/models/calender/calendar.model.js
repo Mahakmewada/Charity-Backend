@@ -27,7 +27,7 @@ const calendarEventSchema = new mongoose.Schema(
       index: true,
     },
 
-    volunteerId: { type: mongoose.Schema.Types.ObjectId, ref: "Volunteer" },
+    volunteerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 
     roomId: { type: mongoose.Schema.Types.ObjectId, ref: "Room" },
     locationText: { type: String }, 

@@ -1,31 +1,19 @@
 const express = require("express");
 const router = express.Router();
-
 const userController = require("../controllers/user.controller");
-const { verifyToken } = require("../middlewares/auth.middleware");
-const { checkRole } = require("../middlewares/role.middleware");
 
-// Create User
+router.get("/", userController.listUsers);
+
 router.post("/", userController.createUser);
 
-// Get All Users
-router.get(
-  "/",
-  verifyToken,
-  checkRole("system_admin", "sub_admin"),
-  userController.getAllUsers
-);
+router.get("/:id", userController.getUser);
 
-// Get Single User
-router.get("/:id", userController.getUserById);
-
-// Update User
 router.put("/:id", userController.updateUser);
+router.put("/:id/permissions", userController.updatePermissions);
+router.put("/:id/access", userController.updateAccess);
+router.put("/:id/notifications", userController.updateNotifications);
 
-// Delete User
-router.delete("/:id", userController.deleteUser);
-
-// Toggle Active Status
-router.patch("/:id/status", userController.toggleStatus);
+router.put("/:id/deactivate", userController.deactivateUser);
+router.put("/:id/activate", userController.activateUser);
 
 module.exports = router;

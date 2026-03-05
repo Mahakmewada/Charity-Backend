@@ -1,62 +1,116 @@
 const User = require("../models/user.model");
-const bcrypt = require("bcryptjs");
 
+function buildListFilter(query) {
+  const { tab, search, createdFrom, createdTo, userType, status } = query;
+  const filter = {};
 
-// Create User
-exports.createUser = async (data) => {
+  if (tab === "inactive") filter.isActive = false;
+  if (tab === "pending") filter["invite.inviteStatus"] = "Pending";
+  if (tab === "volunteers") filter.userType = "Volunteer";
+  if (tab === "staff") filter.userType = "Staff";
+  if (tab === "admins") filter.userType = "Admin";
 
-  // Check duplicate email
-  const existing = await User.findOne({ email: data.email });
-  if (existing) {
-    throw new Error("Email already exists");
+  if (userType) filter.userType = userType;
+  if (status) filter["access.status"] = status;
+
+  if (search && search.trim()) {
+    filter.$or = [
+      { name: { $regex: search, $options: "i" } },
+      { email: { $regex: search, $options: "i" } },
+      { phone: { $regex: search, $options: "i" } },
+    ];
   }
 
-  // Hash password
-  const hashedPassword = await bcrypt.hash(data.password, 10);
+  if (createdFrom || createdTo) {
+    filter.createdAt = {};
+    if (createdFrom) filter.createdAt.$gte = new Date(createdFrom);
+    if (createdTo) {
+      const end = new Date(createdTo);
+      end.setHours(23, 59, 59, 999);
+      filter.createdAt.$lte = end;
+    }
+  }
 
-  data.password = hashedPassword;
+  return filter;
+}
 
-  return await User.create(data);
+exports.createUser = async (payload) => {
+ 
+  const user = await User.create(payload);
+  return user;
 };
 
+exports.listUsers = async (query) => {
+  const page = Math.max(parseInt(query.page || "1", 10), 1);
+  const limit = Math.min(Math.max(parseInt(query.limit || "10", 10), 1), 100);
+  const skip = (page - 1) * limit;
 
-// Get All Users
-exports.getAllUsers = async () => {
-  return await User.find().populate("role", "name");
+  const filter = buildListFilter(query);
+
+  const [items, total] = await Promise.all([
+    User.find(filter)
+      .populate("role")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit),
+    User.countDocuments(filter),
+  ]);
+
+  return {
+    items,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
 };
 
-
-// Get Single User
 exports.getUserById = async (id) => {
-  return await User.findById(id).populate("role", "name");
+  return await User.findById(id).populate("role");
 };
 
-
-// Update User
-exports.updateUser = async (id, data) => {
-
-  if (data.password) {
-    data.password = await bcrypt.hash(data.password, 10);
-  }
-
-  return await User.findByIdAndUpdate(id, data, { new: true });
+exports.updateUser = async (id, payload) => {
+  return await User.findByIdAndUpdate(id, payload, { new: true }).populate("role");
 };
 
-
-// Delete User
-exports.deleteUser = async (id) => {
-  return await User.findByIdAndDelete(id);
+exports.updatePermissions = async (id, permissions) => {
+  return await User.findByIdAndUpdate(
+    id,
+    { permissions },
+    { new: true }
+  ).populate("role");
 };
 
+exports.updateAccess = async (id, access) => {
+  return await User.findByIdAndUpdate(
+    id,
+    { access },
+    { new: true }
+  ).populate("role");
+};
 
-// Toggle Active Status
-exports.toggleUserStatus = async (id) => {
+exports.updateNotifications = async (id, notifications) => {
+  return await User.findByIdAndUpdate(
+    id,
+    { notifications },
+    { new: true }
+  ).populate("role");
+};
 
-  const user = await User.findById(id);
+exports.deactivateUser = async (id) => {
+  return await User.findByIdAndUpdate(
+    id,
+    { isActive: false, "access.status": "Deactivated" },
+    { new: true }
+  );
+};
 
-  if (!user) throw new Error("User not found");
-
-  user.isActive = !user.isActive;
-
-  return await user.save();
+exports.activateUser = async (id) => {
+  return await User.findByIdAndUpdate(
+    id,
+    { isActive: true, "access.status": "Active" },
+    { new: true }
+  );
 };
