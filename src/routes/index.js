@@ -20,5 +20,6 @@ router.use("/organization", require("./organization.routes"));
 router.use("/contact-info", require("./contactInfo.routes"));
 router.use("/branding", require("./branding.routes"));
 router.use("/upload", require("./upload.routes"));
+router.use("/footer-content", require("./footerContent.routes"));
 
 module.exports = router;

@@ -8,7 +8,11 @@ const roleSchema = new mongoose.Schema(
       enum: ["system_admin", "sub_admin", "volunteer"],
       unique: true,
     },
-
+    description: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     permissions: [
       {
         type: String,
