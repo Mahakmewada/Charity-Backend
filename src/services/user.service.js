@@ -1,5 +1,5 @@
 const User = require("../models/user.model");
-
+const bcrypt = require("bcryptjs");
 function buildListFilter(query) {
   const { tab, search, createdFrom, createdTo, userType, status } = query;
   const filter = {};
