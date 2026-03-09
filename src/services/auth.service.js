@@ -20,7 +20,6 @@ exports.loginUser = async (email, password) => {
     throw new Error("Invalid email or password");
   }
 
-  // Generate JWT
   const token = jwt.sign(
     {
       id: user._id,

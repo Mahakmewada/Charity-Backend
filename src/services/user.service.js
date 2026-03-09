@@ -34,9 +34,20 @@ function buildListFilter(query) {
   return filter;
 }
 
-exports.createUser = async (payload) => {
- 
-  const user = await User.create(payload);
+exports.createUser = async (data) => {
+  const existingUser = await User.findOne({ email: data.email });
+
+  if (existingUser) {
+    throw new Error("User with this email already exists");
+  }
+
+  const hashedPassword = await bcrypt.hash(data.password, 10);
+
+  const user = await User.create({
+    ...data,
+    password: hashedPassword,
+  });
+
   return user;
 };
 
