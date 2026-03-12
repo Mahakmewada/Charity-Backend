@@ -60,7 +60,7 @@ exports.deleteService = async (req, res, next) => {
 
     res.json({
       success: true,
-      data: result,
+      data: 'Service deleted successfully',
     });
   } catch (err) {
     next(err);
