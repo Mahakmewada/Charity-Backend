@@ -8,36 +8,26 @@ const serviceController = require("../controllers/service.controller");
 
 router.post(
   "/",
-  auth,
-  checkRole("system_admin", "sub_admin"),
   serviceController.createService
 );
 
 router.put(
   "/:id",
-  auth,
-  checkRole("system_admin", "sub_admin"),
   serviceController.updateService
 );
 
 router.get(
   "/",
-  auth,
-  checkRole("system_admin", "sub_admin", "volunteer"),
   serviceController.getServices
 );
 
 router.get(
   "/:id",
-  auth,
-  checkRole("system_admin", "sub_admin", "volunteer"),
   serviceController.getServiceById
 );
 
 router.delete(
   "/:id",
-  auth,
-  checkRole("system_admin", "sub_admin"),
   serviceController.deleteService
 );
 
