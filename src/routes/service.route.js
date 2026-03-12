@@ -34,4 +34,11 @@ router.get(
   serviceController.getServiceById
 );
 
+router.delete(
+  "/:id",
+  auth,
+  checkRole("system_admin", "sub_admin"),
+  serviceController.deleteService
+);
+
 module.exports = router;

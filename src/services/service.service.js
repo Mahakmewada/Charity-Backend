@@ -40,3 +40,25 @@ exports.updateService = async (id, data) => {
 
   return service;
 };
+// Add to controller file (e.g., service.controller.js)
+exports.deleteService = async (req, res, next) => {
+  try {
+    const result = await serviceService.deleteService(req.params.id);
+
+    res.json({
+      success: true,
+      data: result,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+exports.deleteService = async (id) => {
+  const service = await Service.findByIdAndDelete(id);
+
+  if (!service) {
+    throw new Error("Service not found");
+  }
+
+  return service;
+};

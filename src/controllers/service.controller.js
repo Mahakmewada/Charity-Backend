@@ -54,3 +54,15 @@ exports.updateService = async (req, res, next) => {
     next(err);
   }
 };
+exports.deleteService = async (req, res, next) => {
+  try {
+    const result = await serviceService.deleteService(req.params.id);
+
+    res.json({
+      success: true,
+      data: result,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
