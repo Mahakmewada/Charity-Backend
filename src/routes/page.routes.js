@@ -14,7 +14,7 @@ router.put("/:id/unpublish", pageController.unpublishPage);
 router.post("/:id/duplicate", pageController.duplicatePage);
 
 router.delete("/:id", pageController.deletePage);
-
+router.get("/public/menu", pageController.getPublicMenu);
 router.get("/public/:slug", pageController.getPageBySlug);
 
 module.exports = router;

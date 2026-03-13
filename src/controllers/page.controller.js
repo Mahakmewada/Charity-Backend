@@ -35,7 +35,14 @@ exports.getPageBySlug = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
-
+exports.getPublicMenu = async (req, res) => {
+  try {
+    const menu = await pageService.getPublicMenu();
+    res.json({ success: true, data: menu });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
 exports.updatePage = async (req, res) => {
   try {
     const page = await pageService.updatePage(req.params.id, req.body);

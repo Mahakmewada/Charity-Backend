@@ -20,28 +20,21 @@ async function ensureUniqueSlug(baseSlug, ignoreId = null) {
 }
 
 exports.createPage = async (payload) => {
-  const { type, title } = payload;
+  const { type, title, headerMenuId } = payload;
 
   if (!type) throw new Error("type is required");
   if (!title) throw new Error("title is required");
 
   const doc = { ...payload };
 
-  if (type === "GENERAL_PAGE") {
-    const base = slugify(payload.slug || title);
-    doc.slug = await ensureUniqueSlug(base);
-  }
+  const baseSlug = slugify(payload.slug || title);
+  doc.slug = await ensureUniqueSlug(baseSlug);
 
   if (type === "SUB_MENU") {
-    if (!payload.headerMenuId) throw new Error("headerMenuId is required for SUB_MENU");
-    if (payload.slug) {
-      const base = slugify(payload.slug);
-      doc.slug = await ensureUniqueSlug(base);
+    if (!headerMenuId) {
+      throw new Error("headerMenuId is required for SUB_MENU");
     }
-  }
-
-  if (type === "HEADER_MENU") {
-    doc.slug = "";
+  } else {
     doc.headerMenuId = null;
   }
 
@@ -93,6 +86,30 @@ exports.getPageById = async (id) => {
 
 exports.getPageBySlug = async (slug) => {
   return await Page.findOne({ slug, isDeleted: false, status: "PUBLISHED" });
+};
+exports.getPublicMenu = async () => {
+  const pages = await Page.find({
+    isDeleted: false,
+    status: "PUBLISHED",
+    type: { $in: ["HEADER_MENU", "SUB_MENU"] },
+  })
+    .select("title slug type headerMenuId sortOrder")
+    .sort({ sortOrder: 1, createdAt: 1 })
+    .lean();
+
+  const headerMenus = pages.filter((item) => item.type === "HEADER_MENU");
+  const subMenus = pages.filter((item) => item.type === "SUB_MENU");
+
+  const menu = headerMenus.map((menuItem) => ({
+    ...menuItem,
+    children: subMenus
+      .filter(
+        (sub) => sub.headerMenuId?.toString() === menuItem._id.toString()
+      )
+      .sort((a, b) => a.sortOrder - b.sortOrder),
+  }));
+
+  return menu;
 };
 
 exports.updatePage = async (id, payload) => {

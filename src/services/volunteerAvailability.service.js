@@ -15,7 +15,10 @@ exports.getAvailabilities = async (query) => {
 
   const [items, total] = await Promise.all([
     VolunteerAvailability.find(filter)
-      .populate("volunteerId", "name email phone")
+      .populate({
+        path: "volunteerId",
+        select: "name email phone", 
+      })
       .sort({ updatedAt: -1 })
       .skip(skip)
       .limit(limit),

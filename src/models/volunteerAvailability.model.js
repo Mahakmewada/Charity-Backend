@@ -9,7 +9,7 @@ const volunteerAvailabilitySchema = new mongoose.Schema(
       index: true,
     },
 
-    startDate: {
+    availabilityDate: {
       type: Date,
       required: true,
       index: true,
@@ -31,17 +31,30 @@ const volunteerAvailabilitySchema = new mongoose.Schema(
       default: "Weekly",
     },
 
+    repeatUntil: {
+      type: Date,
+      default: null,
+    },
+
     notes: {
       type: String,
+      trim: true,
       default: "",
     },
 
     isActive: {
       type: Boolean,
       default: true,
+      index: true,
     },
 
     createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    updatedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
