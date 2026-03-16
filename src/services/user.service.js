@@ -125,3 +125,13 @@ exports.activateUser = async (id) => {
     { new: true }
   );
 };
+
+exports.deleteUser = async (id) => {
+  const user = await User.findByIdAndDelete(id);
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  return user;
+};

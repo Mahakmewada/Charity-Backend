@@ -80,3 +80,16 @@ exports.activateUser = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+exports.deleteUser = async (req, res, next) => {
+  try {
+    const result = await userService.deleteUser(req.params.id);
+
+    res.json({
+      success: true,
+      data: 'User deleted successfully',
+    });
+  } catch (err) {
+    next(err);
+  }
+};
