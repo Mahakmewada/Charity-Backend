@@ -16,7 +16,9 @@ exports.getServices = async (queryParams) => {
     filter.name = { $regex: search, $options: "i" };
   }
 
-  return await Service.find(filter);
+  return await Service.find(filter)
+    .populate("category", "name description")
+    .sort({ createdAt: -1 });
 };
 
 exports.getServiceById = async (id) => {
@@ -40,7 +42,6 @@ exports.updateService = async (id, data) => {
 
   return service;
 };
-// Add to controller file (e.g., service.controller.js)
 exports.deleteService = async (req, res, next) => {
   try {
     const result = await serviceService.deleteService(req.params.id);

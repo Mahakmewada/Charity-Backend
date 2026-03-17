@@ -7,8 +7,8 @@ const serviceSchema = new mongoose.Schema(
     subtitle: { type: String },
 
     category: {
-      type: String,
-      enum: ["identity", "admin_support", "rentals", "programs"],
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
       required: true,
     },
 
@@ -35,12 +35,14 @@ const serviceSchema = new mongoose.Schema(
 
     bufferMinutes: { type: Number, default: 0 },
 
-    locations: {type: String,
+    locations: {
+      type: String,
       enum: [
         "CEO office",
         "Secure Services Room",
         "Conference Room",
-      ],},
+      ],
+    },
 
     availableHours: {
       monday: { start: String, end: String },
