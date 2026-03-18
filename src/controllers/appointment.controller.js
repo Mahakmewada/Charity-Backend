@@ -41,6 +41,22 @@ exports.createWalkin = async (req, res) => {
   }
 };
 
+exports.createPublicAppointment = async (req, res) => {
+  try {
+    const result = await appointmentService.createPublicAppointment(req.body);
+
+    res.status(201).json({
+      success: true,
+      message: "Appointment booked successfully",
+      data: result,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 exports.getAppointments = async (req, res) => {
   try {

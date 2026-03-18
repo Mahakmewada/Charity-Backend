@@ -8,6 +8,8 @@ router.post("/", appointmentController.createAppointment);
 
 router.post("/walkin", appointmentController.createWalkin);
 
+router.post("/book-appointment", appointmentController.createPublicAppointment);
+
 router.get("/", appointmentController.getAppointments);
 
 router.put("/:id", appointmentController.updateAppointment);

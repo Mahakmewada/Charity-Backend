@@ -30,6 +30,52 @@ exports.createWalkin = async (data) => {
   return appointment;
 };
 
+exports.createPublicAppointment = async (data) => {
+  const {
+    name,
+    email,
+    phone,
+    serviceId,
+    appointmentDate,
+    appointmentTime,
+  } = data;
+
+  if (!name || !phone || !serviceId || !appointmentDate || !appointmentTime) {
+    throw new Error("name, phone, serviceId, appointmentDate, appointmentTime are required");
+  }
+
+  let client = null;
+
+  if (email) {
+    client = await Client.findOne({ email });
+  }
+
+  if (!client && phone) {
+    client = await Client.findOne({ phone });
+  }
+
+  if (!client) {
+    client = await Client.create({
+      name,
+      email,
+      phone,
+    });
+  }
+
+  const appointment = await Appointment.create({
+    clientId: client._id,
+    serviceId,
+    appointmentDate,
+    appointmentTime,
+    status: "Scheduled", 
+    type: "appointment",    
+  });
+
+  return {
+    client,
+    appointment,
+  };
+};
 
 exports.getAppointments = async (query) => {
 
