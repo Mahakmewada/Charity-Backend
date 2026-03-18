@@ -93,7 +93,7 @@ exports.getPublicMenu = async () => {
     status: "PUBLISHED",
     type: { $in: ["HEADER_MENU", "SUB_MENU"] },
   })
-    .select("title slug type headerMenuId sortOrder")
+    .select("title slug type headerMenuId sortOrder description")
     .sort({ sortOrder: 1, createdAt: 1 })
     .lean();
 

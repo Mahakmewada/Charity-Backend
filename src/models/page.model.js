@@ -10,7 +10,7 @@ const pageSchema = new mongoose.Schema(
     },
 
     title: { type: String, required: true, trim: true },
-
+    description: { type: String},
     slug: { type: String, trim: true, index: true },
 
     headerMenuId: { type: mongoose.Schema.Types.ObjectId, ref: "Page", default: null }, 
