@@ -1,5 +1,24 @@
 const mongoose = require("mongoose");
 
+const timeSlotSchema = new mongoose.Schema(
+  {
+    start: { type: String, required: true },
+    end: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const dayAvailabilitySchema = new mongoose.Schema(
+  {
+    isOpen: { type: Boolean, default: false },
+    slots: {
+      type: [timeSlotSchema],
+      default: [],
+    },
+  },
+  { _id: false }
+);
+
 const serviceSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
@@ -45,13 +64,13 @@ const serviceSchema = new mongoose.Schema(
     },
 
     availableHours: {
-      monday: { start: String, end: String },
-      tuesday: { start: String, end: String },
-      wednesday: { start: String, end: String },
-      thursday: { start: String, end: String },
-      friday: { start: String, end: String },
-      saturday: { start: String, end: String },
-      sunday: { start: String, end: String },
+      monday: { type: dayAvailabilitySchema, default: () => ({}) },
+      tuesday: { type: dayAvailabilitySchema, default: () => ({}) },
+      wednesday: { type: dayAvailabilitySchema, default: () => ({}) },
+      thursday: { type: dayAvailabilitySchema, default: () => ({}) },
+      friday: { type: dayAvailabilitySchema, default: () => ({}) },
+      saturday: { type: dayAvailabilitySchema, default: () => ({}) },
+      sunday: { type: dayAvailabilitySchema, default: () => ({}) },
     },
 
     checklist: [
