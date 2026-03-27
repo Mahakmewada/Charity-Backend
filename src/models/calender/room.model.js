@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const roomSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, unique: true },
+    amount:{type:String},
     location: { type: String },
     capacity: { type: Number, default: 0 },
   },
