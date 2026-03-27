@@ -10,7 +10,7 @@ const calendarEventSchema = new mongoose.Schema(
       default: "Other",
       index: true,
     },
-
+    amount:{type:Number, default:false},
     date: { type: Date, required: true, index: true }, 
 
     allDay: { type: Boolean, default: false },
