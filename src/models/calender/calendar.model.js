@@ -2,11 +2,7 @@ const mongoose = require("mongoose");
 
 const calendarEventSchema = new mongoose.Schema(
   {
-    title: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "CalendarTitle",
-      required: true,
-    },
+    title: { type: String, required: true },
 
     eventType: {
       type: String,
@@ -14,15 +10,15 @@ const calendarEventSchema = new mongoose.Schema(
       default: "Other",
       index: true,
     },
-    amount: { type: Number, default: false },
-    date: { type: Date, required: true, index: true },
+    amount:{type:Number, default:false},
+    date: { type: Date, required: true, index: true }, 
 
     allDay: { type: Boolean, default: false },
 
     timezone: { type: String, default: "UTC" },
 
-    startTime: { type: String },
-    endTime: { type: String },
+    startTime: { type: String }, 
+    endTime: { type: String },   
 
     visibility: {
       type: String,
@@ -34,7 +30,7 @@ const calendarEventSchema = new mongoose.Schema(
     volunteerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 
     roomId: { type: mongoose.Schema.Types.ObjectId, ref: "Room" },
-    locationText: { type: String },
+    locationText: { type: String }, 
 
     attendees: [{ type: String }],
 
@@ -42,7 +38,7 @@ const calendarEventSchema = new mongoose.Schema(
 
     attachmentUrl: { type: String },
 
-    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, 
   },
   { timestamps: true }
 );
