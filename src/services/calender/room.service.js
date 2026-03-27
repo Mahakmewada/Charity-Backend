@@ -16,7 +16,7 @@ exports.createRoom = async (payload) => {
 };
 
 exports.scheduleRoom = async (payload) => {
-    const { roomId, date, startTime, endTime, title, visibility, notes } = payload;
+    const { roomId,amount, date, startTime, endTime, title, visibility, notes } = payload;
 
     const existing = await CalendarEvent.find({
         roomId,
@@ -33,6 +33,7 @@ exports.scheduleRoom = async (payload) => {
 
     return await CalendarEvent.create({
         title: title || "Room Schedule",
+        amount,
         eventType: "Room",
         roomId,
         date: new Date(date),
