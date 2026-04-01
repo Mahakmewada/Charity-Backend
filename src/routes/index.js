@@ -10,6 +10,7 @@ router.use("/calendar", require("./calender/calendar.routes"));
 router.use("/calendar-title",require('./calender/calendarTitle.routes'))
 router.use("/rooms", require("./calender/room.routes"));
 router.use("/careers", require("./career.routes"));
+router.use("/career-applications", require("./careerApplication.routes"));
 router.use("/pages", require("./page.routes"));
 router.use("/announcements", require("./announcement.routes"));
 router.use("/volunteer-availability", require("./volunteerAvailability.routes"));
