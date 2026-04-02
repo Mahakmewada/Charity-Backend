@@ -24,5 +24,7 @@ router.use("/contact-info", require("./contactInfo.routes"));
 router.use("/branding", require("./branding.routes"));
 router.use("/upload", require("./upload.routes"));
 router.use("/footer-content", require("./footerContent.routes"));
+router.use("/dashboard", require("./dashboard.routes"));
+router.use("/people-management", require("./peopleManagement.routes"));
 
 module.exports = router;

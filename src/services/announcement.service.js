@@ -64,3 +64,13 @@ exports.deleteAnnouncement = async (id) => {
   await Announcement.findByIdAndDelete(id);
   return true;
 };
+
+exports.getLatestUpcoming = async () => {
+  const now = new Date();
+
+  return await Announcement.findOne({
+    isActive: true,
+    event: "Upcoming",
+    date: { $gte: now },
+  }).sort({ date: 1 });
+};
