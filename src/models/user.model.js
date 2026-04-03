@@ -2,11 +2,11 @@ const mongoose = require("mongoose");
 
 const permissionSchema = new mongoose.Schema(
   {
-    key: { type: String, required: true }, 
+    key: { type: String, required: true },
     view: { type: Boolean, default: false },
     create: { type: Boolean, default: false },
     edit: { type: Boolean, default: false },
-    del: { type: Boolean, default: false }, 
+    del: { type: Boolean, default: false },
   },
   { _id: false }
 );
@@ -50,7 +50,7 @@ const accessSchema = new mongoose.Schema(
       default: "Auto-Deactivate",
     },
 
-    allowedIpAddresses: { type: [String], default: [] }, 
+    allowedIpAddresses: { type: [String], default: [] },
 
     forceSignOut: { type: Boolean, default: false },
     mfaResetRequired: { type: Boolean, default: false },
@@ -106,6 +106,8 @@ const userSchema = new mongoose.Schema(
     notifications: { type: notificationSchema, default: () => ({}) },
 
     permissionsAccessNote: { type: String, default: "" },
+    
+    image: { type: String },
   },
   { timestamps: true }
 );
