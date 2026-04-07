@@ -2,7 +2,6 @@ const uploadService = require("../services/upload.service");
 
 exports.uploadSingleFile = async (req, res) => {
   try {
-    console.log('==>reqqqq',req.body)
     if (!req.file) {
       return res.status(400).json({
         success: false,

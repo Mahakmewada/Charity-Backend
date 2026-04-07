@@ -18,13 +18,14 @@ exports.getBranding = async (req, res) => {
 
 exports.upsertBranding = async (req, res) => {
   try {
-    const { navbarLogo, footerLogo, favicon } = req.body;
+    const { navbarLogo, footerLogo, favicon,backgroundImage } = req.body;
 
     const payload = {};
 
     if (navbarLogo !== undefined) payload.navbarLogo = navbarLogo;
     if (footerLogo !== undefined) payload.footerLogo = footerLogo;
     if (favicon !== undefined) payload.favicon = favicon;
+    if(backgroundImage !== undefined) payload.backgroundImage = backgroundImage;
 
     const data = await brandingService.upsertBranding(payload);
 
