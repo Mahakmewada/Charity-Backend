@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const careerSchema = new mongoose.Schema(
   {
     company: { type: String, required: true, trim: true },
+    description: { type: String, default: "", trim: true },
     vacancy: { type: String, required: true, trim: true },
     location: { type: String, required: true, trim: true },
     salary: { type: String, default: "", trim: true },     
