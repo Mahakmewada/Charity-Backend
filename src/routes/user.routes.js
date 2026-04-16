@@ -17,4 +17,4 @@ router.put("/:id/notifications", userController.updateNotifications);
 router.put("/:id/deactivate", userController.deactivateUser);
 router.put("/:id/activate", userController.activateUser);
 
-module.exports = router;
+module.exports = router; 
